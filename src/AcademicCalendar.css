@@ -1,0 +1,2506 @@
+/* =====================================================
+   LEVEL UP — ACADEMIC CALENDAR
+   Retro Cartridge / Academic Quest Journal
+   Single consolidated stylesheet
+   ===================================================== */
+
+.ac-calendar {
+  --ac-bg: #211044;
+  --ac-purple: #211044;
+  --ac-panel: #582a8c;
+  --ac-light-purple: #8b4bb2;
+  --ac-gold: #fbbf24;
+  --ac-honey: #fde047;
+  --ac-paper: #fff1b8;
+  --ac-paper-alt: #ffe68a;
+  --ac-white: #ffffff;
+  --ac-soft: #e2d1f1;
+  --ac-border: #211044;
+
+  width: 100%;
+  min-width: 0;
+  color: var(--ac-white);
+  box-sizing: border-box;
+  animation: ac-enter 0.35s ease;
+}
+
+.ac-calendar *,
+.ac-calendar *::before,
+.ac-calendar *::after,
+.ac-overlay *,
+.ac-overlay *::before,
+.ac-overlay *::after {
+  box-sizing: border-box;
+}
+
+@keyframes ac-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   GENERAL CONTROLS
+========================================= */
+
+.ac-calendar button,
+.ac-overlay button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.ac-calendar button {
+  color: inherit;
+}
+
+.ac-calendar button:focus-visible,
+.ac-calendar input:focus-visible,
+.ac-calendar select:focus-visible,
+.ac-overlay button:focus-visible,
+.ac-overlay input:focus-visible,
+.ac-overlay select:focus-visible {
+  outline: 3px dashed var(--ac-gold);
+  outline-offset: 3px;
+}
+
+/* =========================================
+   HEADER — GOLD GAME CARTRIDGE
+========================================= */
+
+.ac-calendar .ac-header {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+  width: 100%;
+
+  margin-bottom: 28px;
+  padding: 22px 24px;
+
+  overflow: visible;
+
+  background: #fbbf24;
+  color: #211044;
+
+  border: 4px solid #211044;
+  border-radius: 8px;
+
+  box-shadow: 7px 7px 0 #211044;
+}
+
+.ac-calendar .ac-header::after {
+  content: "★";
+
+  position: absolute;
+  top: -19px;
+  right: 25%;
+
+  color: #582a8c;
+
+  font-size: 32px;
+  font-weight: 900;
+
+  text-shadow: 2px 2px 0 #211044;
+
+  transform: rotate(12deg);
+
+  pointer-events: none;
+}
+
+.ac-calendar .ac-eyebrow {
+  display: inline-block;
+
+  margin: 0 0 10px;
+  padding: 5px 9px;
+
+  background: #582a8c;
+  color: #fde047;
+
+  border: 2px solid #211044;
+  border-radius: 3px;
+
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.ac-calendar .ac-header h1 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  margin: 0;
+
+  color: #211044;
+
+  font-size: clamp(27px, 4vw, 46px);
+  font-weight: 1000;
+  line-height: 1.15;
+
+  letter-spacing: -1.5px;
+}
+
+.ac-calendar .ac-header h1 svg {
+  flex-shrink: 0;
+
+  width: 35px;
+  height: 35px;
+
+  color: #582a8c;
+}
+
+.ac-calendar .ac-subtitle {
+  margin: 10px 0 0;
+
+  color: #211044;
+
+  font-size: 13px;
+  font-weight: 800;
+}
+
+/* Primary button */
+
+.ac-calendar .ac-primary-btn,
+.ac-overlay .ac-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  padding: 11px 18px;
+
+  background: #582a8c;
+  color: #fde047;
+
+  border: 3px solid #211044;
+  border-radius: 5px;
+
+  box-shadow: 4px 4px 0 #211044;
+
+  font-weight: 900;
+  white-space: nowrap;
+
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    background 0.15s ease;
+}
+
+.ac-calendar .ac-primary-btn:hover {
+  background: #8b4bb2;
+
+  transform: translate(-2px, -3px);
+
+  box-shadow: 6px 7px 0 #211044;
+}
+
+.ac-calendar .ac-primary-btn:active,
+.ac-overlay .ac-primary-btn:active {
+  transform: translate(3px, 3px);
+
+  box-shadow: 1px 1px 0 #211044;
+}
+
+/* =========================================
+   STATS — THREE RETRO GAME CARDS
+========================================= */
+
+.ac-calendar .ac-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 15px;
+
+  margin-bottom: 26px;
+}
+
+.ac-calendar .ac-stats > div {
+  position: relative;
+
+  min-width: 0;
+  padding: 18px;
+
+  overflow: hidden;
+
+  background: #582a8c;
+
+  border: 3px solid #211044;
+  border-radius: 7px;
+
+  box-shadow: 5px 5px 0 #211044;
+
+  transition: transform 0.2s ease;
+}
+
+.ac-calendar .ac-stats > div:nth-child(2) {
+  background: #fbbf24;
+  color: #211044;
+}
+
+.ac-calendar .ac-stats > div:nth-child(3) {
+  background: #8b4bb2;
+}
+
+.ac-calendar .ac-stats > div::after {
+  content: "";
+
+  position: absolute;
+  right: -20px;
+  bottom: -30px;
+
+  width: 95px;
+  height: 95px;
+
+  border: 14px solid rgba(253, 224, 71, 0.15);
+
+  transform: rotate(35deg);
+
+  pointer-events: none;
+}
+
+.ac-calendar .ac-stats > div:hover {
+  transform: translateY(-4px);
+}
+
+.ac-calendar .ac-stats span {
+  display: block;
+
+  font-size: 11px;
+  font-weight: 900;
+
+  letter-spacing: 1.5px;
+}
+
+.ac-calendar .ac-stats strong {
+  display: block;
+
+  margin-top: 8px;
+
+  color: #fde047;
+
+  font-size: 35px;
+  font-weight: 1000;
+  line-height: 1;
+}
+
+.ac-calendar .ac-stats > div:nth-child(2) strong {
+  color: #211044;
+}
+
+/* =====================================================
+   TOOLBAR
+   DEC STICKER | WIDE MISSION CARD | VERTICAL TABS
+   ===================================================== */
+
+.ac-calendar .ac-toolbar {
+  display: grid;
+
+  grid-template-columns:
+    250px
+    minmax(0, 1fr)
+    130px;
+
+  grid-template-areas:
+    "navigation mission views";
+
+  align-items: center;
+
+  gap: 18px;
+
+  width: 100%;
+  min-width: 0;
+
+  margin: 32px 0 25px;
+  padding: 0;
+}
+
+.ac-calendar .ac-toolbar > * {
+  min-width: 0;
+}
+
+/* =========================================
+   LEFT — MONTH NAVIGATION
+========================================= */
+
+.ac-calendar .ac-navigation {
+  grid-area: navigation;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  width: 100%;
+  min-width: 0;
+
+  margin: 0;
+  padding: 0;
+}
+
+/* Remove navigation arrows */
+
+.ac-calendar .ac-prev,
+.ac-calendar .ac-next,
+.ac-calendar .ac-nav-arrow {
+  display: none !important;
+}
+
+/* =========================================
+   GIANT RETRO MONTH STICKER
+========================================= */
+
+.ac-calendar .ac-month-hero,
+.ac-calendar .ac-month-hero.ac-month-swipe {
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  max-width: 250px;
+
+  min-width: 0;
+  min-height: 112px;
+
+  margin: 0;
+  padding: 12px 22px;
+
+  overflow: hidden;
+
+  background: #fde047;
+  color: #211044;
+
+  border: 4px solid #211044;
+  border-radius: 13px;
+
+  box-shadow:
+    5px 5px 0 #211044,
+    7px 7px 0 #fbbf24,
+    inset 0 0 0 3px #fbbf24;
+
+  cursor: grab;
+
+  user-select: none;
+  -webkit-user-select: none;
+
+  touch-action: pan-y;
+
+  transition:
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+/* Dotted paper texture */
+
+.ac-calendar .ac-month-hero::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  z-index: -1;
+
+  opacity: 0.16;
+
+  background-image:
+    radial-gradient(#582a8c 1px, transparent 1px);
+
+  background-size: 8px 8px;
+
+  pointer-events: none;
+}
+
+.ac-calendar .ac-month-hero:hover {
+  box-shadow:
+    6px 7px 0 #211044,
+    8px 9px 0 #fbbf24,
+    inset 0 0 0 3px #fbbf24;
+}
+
+.ac-calendar .ac-month-hero:active,
+.ac-calendar .ac-month-hero.is-dragging {
+  cursor: grabbing;
+
+  box-shadow:
+    3px 3px 0 #211044,
+    4px 4px 0 #fbbf24,
+    inset 0 0 0 3px #fbbf24;
+}
+
+/* Month text wrapper */
+
+.ac-calendar .ac-month-title {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 2px;
+
+  width: 100%;
+  min-width: 0;
+
+  margin: 0;
+  padding: 0;
+
+  text-align: center;
+
+  pointer-events: none;
+}
+
+/* DEC / JAN / FEB */
+
+.ac-calendar .ac-month-title h2,
+.ac-calendar .ac-month-name {
+  display: block;
+
+  margin: 0;
+  padding: 0;
+
+  color: #211044;
+
+  font-family:
+    "Arial Black",
+    Impact,
+    system-ui,
+    sans-serif;
+
+  font-size: clamp(48px, 5.5vw, 76px);
+  font-weight: 1000;
+
+  line-height: 0.9;
+  letter-spacing: -4px;
+
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+
+  -webkit-text-stroke: 1px #582a8c;
+
+  text-shadow:
+    2px 2px 0 #fbbf24,
+    3px 3px 0 #8b4bb2;
+}
+
+/* 2026 / 2027 */
+
+.ac-calendar .ac-month-year,
+.ac-calendar .ac-month-title h2 span {
+  display: block;
+
+  margin-top: 6px;
+  padding: 3px 9px;
+
+  background: #582a8c;
+  color: #fde047;
+
+  border: 2px solid #211044;
+  border-radius: 3px;
+
+  font-family: monospace;
+
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1;
+
+  letter-spacing: 3px;
+
+  box-shadow: 2px 2px 0 #211044;
+}
+
+/* Decorative stars */
+
+.ac-calendar .ac-month-star {
+  position: absolute;
+
+  z-index: 2;
+
+  color: #582a8c;
+
+  font-size: 20px;
+  font-weight: 900;
+
+  text-shadow: 1px 1px 0 #fbbf24;
+
+  pointer-events: none;
+}
+
+.ac-calendar .ac-month-star-left {
+  top: 9px;
+  left: 10px;
+
+  transform: rotate(-15deg);
+}
+
+.ac-calendar .ac-month-star-right {
+  right: 10px;
+  bottom: 9px;
+
+  transform: rotate(15deg);
+}
+
+/* Swipe hint */
+
+.ac-calendar .ac-swipe-hint {
+  display: block;
+
+  margin-top: 6px;
+
+  color: #582a8c;
+
+  font-size: 8px;
+  font-weight: 900;
+  line-height: 1;
+
+  letter-spacing: 1.2px;
+
+  opacity: 0.7;
+}
+
+/* =========================================
+   MONTH SWITCH ANIMATIONS
+========================================= */
+
+@keyframes ac-slide-next {
+  0% {
+    opacity: 0;
+    transform: translateX(-35px) scale(0.92);
+  }
+
+  65% {
+    opacity: 1;
+    transform: translateX(4px) scale(1.03);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes ac-slide-prev {
+  0% {
+    opacity: 0;
+    transform: translateX(35px) scale(0.92);
+  }
+
+  65% {
+    opacity: 1;
+    transform: translateX(-4px) scale(1.03);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.ac-calendar .ac-month-next {
+  animation: ac-slide-next 0.35s ease-out both;
+}
+
+.ac-calendar .ac-month-prev {
+  animation: ac-slide-prev 0.35s ease-out both;
+}
+
+/* =========================================
+   TODAY BUTTON — BELOW MONTH
+========================================= */
+
+.ac-calendar .ac-navigation .ac-today,
+.ac-calendar .ac-navigation .ac-today-btn {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 96px;
+  min-width: 96px;
+  height: 34px;
+
+  margin: 0;
+  padding: 0 12px;
+
+  background: #582a8c;
+  color: #fde047;
+
+  border: 2px solid #211044;
+  border-radius: 5px;
+
+  box-shadow: 3px 3px 0 #211044;
+
+  font-size: 12px;
+  font-weight: 900;
+
+  text-transform: uppercase;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    background 0.15s ease;
+}
+
+.ac-calendar .ac-navigation .ac-today:hover,
+.ac-calendar .ac-navigation .ac-today-btn:hover {
+  background: #8b4bb2;
+
+  transform: translate(-2px, -2px);
+
+  box-shadow: 5px 5px 0 #211044;
+}
+
+.ac-calendar .ac-navigation .ac-today:active,
+.ac-calendar .ac-navigation .ac-today-btn:active {
+  transform: translate(2px, 2px);
+
+  box-shadow: 1px 1px 0 #211044;
+}
+
+/* =====================================================
+   CENTER — WIDE + COMPACT PURPLE MISSION CARD
+   NO MAX-WIDTH LIMIT
+   ===================================================== */
+
+.ac-calendar .ac-mission-card {
+  grid-area: mission;
+
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: stretch;
+  justify-content: center;
+
+  gap: 3px;
+
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+
+  height: auto;
+  min-height: 125px;
+
+  margin: 0;
+  padding: 10px 20px;
+
+  overflow: hidden;
+
+  background: #4d2680;
+  color: #ffffff;
+
+  border: 3px solid #211044;
+  border-radius: 10px;
+
+  box-shadow: 5px 5px 0 #211044;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* Large faded star */
+
+.ac-calendar .ac-mission-card::after {
+  content: "★";
+
+  position: absolute;
+
+  right: -10px;
+  bottom: -39px;
+
+  z-index: 0;
+
+  color: rgba(253, 224, 71, 0.12);
+
+  font-size: 135px;
+  line-height: 1;
+
+  pointer-events: none;
+}
+
+.ac-calendar .ac-mission-card:hover {
+  transform: translateY(-2px);
+
+  box-shadow: 6px 7px 0 #211044;
+}
+
+.ac-calendar .ac-mission-card > * {
+  position: relative;
+
+  z-index: 1;
+}
+
+/* World / next mission label */
+
+.ac-calendar .ac-mission-label,
+.ac-calendar .ac-mission-card > span {
+  display: block;
+
+  margin: 0;
+
+  color: #fde047;
+
+  font-size: 10px;
+  font-weight: 900;
+  line-height: 1.25;
+
+  letter-spacing: 1.1px;
+}
+
+/* Main mission title */
+
+.ac-calendar .ac-mission-card h3,
+.ac-calendar .ac-mission-card h2,
+.ac-calendar .ac-mission-title {
+  width: 100%;
+
+  margin: 0;
+  padding: 0;
+
+  color: #ffffff;
+
+  font-size: clamp(17px, 2vw, 22px);
+  font-weight: 900;
+  line-height: 1.15;
+
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* Dashed divider */
+
+.ac-calendar .ac-mission-divider {
+  width: 100%;
+  height: 0;
+
+  margin: 2px 0;
+
+  border: 0;
+  border-top: 2px dashed rgba(253, 224, 71, 0.6);
+}
+
+/* Upcoming event label */
+
+.ac-calendar .ac-next-label {
+  display: block;
+
+  margin: 0;
+
+  color: #fbbf24;
+
+  font-size: 9px;
+  font-weight: 900;
+  line-height: 1.2;
+
+  letter-spacing: 1.2px;
+}
+
+/* Next event */
+
+.ac-calendar .ac-next-event {
+  display: block;
+
+  margin: 0;
+
+  color: #ffffff;
+
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.25;
+
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* Description */
+
+.ac-calendar .ac-mission-card p {
+  margin: 0;
+
+  color: #e2d1f1;
+
+  font-size: 11px;
+  line-height: 1.25;
+}
+
+/* Footer */
+
+.ac-calendar .ac-mission-footer,
+.ac-calendar .ac-mission-card > small {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+
+  gap: 4px 12px;
+
+  margin-top: 2px;
+
+  color: #fde047;
+
+  font-size: 9px;
+  font-weight: 900;
+  line-height: 1.25;
+}
+
+/* =========================================
+   RIGHT — THREE RECTANGULAR VERTICAL TABS
+========================================= */
+
+.ac-calendar .ac-view-switch {
+  grid-area: views;
+
+  display: grid;
+
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: repeat(3, 38px);
+
+  gap: 7px;
+
+  width: 100%;
+  height: auto;
+
+  margin: 0;
+  padding: 0;
+
+  background: transparent;
+
+  border: 0;
+  border-radius: 0;
+
+  box-shadow: none;
+}
+
+.ac-calendar .ac-view-switch > button {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-width: 0;
+  height: 38px;
+
+  margin: 0;
+  padding: 0 8px;
+
+  background: #3d2465;
+  color: #fde047;
+
+  border: 2px solid #fbbf24;
+  border-radius: 5px;
+
+  box-shadow: 3px 3px 0 #211044;
+
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1;
+
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.15s ease,
+    background 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.ac-calendar .ac-view-switch > button.active,
+.ac-calendar .ac-view-switch > button[aria-pressed="true"] {
+  background: #fbbf24;
+  color: #211044;
+
+  border-color: #fde047;
+
+  box-shadow: 4px 4px 0 #211044;
+}
+
+.ac-calendar .ac-view-switch > button:hover {
+  background: #6941a5;
+  color: #ffffff;
+
+  transform: translate(-2px, -2px);
+
+  box-shadow: 5px 5px 0 #211044;
+}
+
+.ac-calendar .ac-view-switch > button.active:hover {
+  background: #fde047;
+  color: #211044;
+}
+
+.ac-calendar .ac-view-switch > button:active {
+  transform: translate(2px, 2px);
+
+  box-shadow: 1px 1px 0 #211044;
+}
+
+/* =========================================
+   SEARCH AND FILTERS
+========================================= */
+
+.ac-calendar .ac-filters {
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  margin: 0 0 26px;
+}
+
+.ac-calendar .ac-filters input,
+.ac-calendar .ac-filters select {
+  min-width: 0;
+
+  padding: 11px 13px;
+
+  background: #211044;
+  color: #ffffff;
+
+  border: 2px solid #8b4bb2;
+  border-radius: 5px;
+
+  box-shadow: 3px 3px 0 #fbbf24;
+
+  font: inherit;
+  font-size: 13px;
+}
+
+.ac-calendar .ac-filters input {
+  flex: 1;
+}
+
+.ac-calendar .ac-filters select {
+  width: 180px;
+}
+
+.ac-calendar .ac-filters input::placeholder {
+  color: #c9bddb;
+}
+
+.ac-calendar .ac-filters input:focus,
+.ac-calendar .ac-filters select:focus {
+  border-color: #fde047;
+}
+
+.ac-calendar .ac-filters option {
+  background: #211044;
+  color: #ffffff;
+}
+
+/* =========================================
+   MAIN CALENDAR + QUEST SIDEBAR
+========================================= */
+
+.ac-calendar .ac-layout {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    290px;
+
+  align-items: start;
+
+  gap: 17px;
+
+  width: 100%;
+}
+
+.ac-calendar .ac-calendar-board,
+.ac-calendar .ac-side {
+  position: relative;
+
+  min-width: 0;
+
+  background: #582a8c;
+  color: #ffffff;
+
+  border: 3px solid #211044;
+  border-radius: 7px;
+
+  box-shadow: 6px 6px 0 #211044;
+}
+
+/* =========================================
+   NOTEBOOK CALENDAR BOARD
+========================================= */
+
+.ac-calendar .ac-calendar-board {
+  margin-top: 14px;
+
+  overflow: visible;
+}
+
+/* Spiral binding */
+
+.ac-calendar .ac-calendar-board::before {
+  content: "∩  ∩  ∩  ∩  ∩  ∩  ∩  ∩";
+
+  position: absolute;
+
+  top: -24px;
+  left: 5%;
+
+  z-index: 3;
+
+  width: 90%;
+  height: 29px;
+
+  color: #211044;
+
+  font-family: monospace;
+  font-size: 26px;
+  font-weight: 900;
+  line-height: 28px;
+
+  letter-spacing: 5px;
+
+  text-align: center;
+
+  pointer-events: none;
+}
+
+/* Calendar grid */
+
+.ac-calendar .ac-grid {
+  display: grid;
+
+  gap: 2px;
+
+  width: 100%;
+
+  overflow: hidden;
+
+  background: #582a8c;
+
+  border-radius: 4px;
+}
+
+/* Weekday header */
+
+.ac-calendar .ac-weekday {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  min-width: 0;
+
+  padding: 15px 4px;
+
+  background: #582a8c;
+  color: #fde047;
+
+  font-size: 11px;
+  font-weight: 900;
+
+  letter-spacing: 1px;
+
+  text-align: center;
+}
+
+/* =========================================
+   INDIVIDUAL DAY CELLS
+========================================= */
+
+.ac-calendar .ac-day {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: flex-start;
+  justify-content: flex-start;
+
+  gap: 7px;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 105px;
+
+  padding: 8px;
+
+  overflow: hidden;
+
+  background: #fff1b8;
+  color: #211044;
+
+  border: 2px solid transparent;
+  border-radius: 0;
+
+  text-align: left;
+
+  cursor: pointer;
+
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.ac-calendar .ac-day:nth-child(odd) {
+  background: #ffe68a;
+}
+
+.ac-calendar .ac-day:hover {
+  background: #fde047;
+
+  border-color: #8b4bb2;
+}
+
+.ac-calendar .ac-day.muted {
+  background: #eadcff;
+  color: #694900;
+}
+
+/* Selected date */
+
+.ac-calendar .ac-day.selected,
+.ac-calendar .ac-day.selected:nth-child(odd) {
+  background: #fbbf24;
+
+  border-color: #211044;
+
+  box-shadow: inset 0 0 0 2px #fde047;
+}
+
+/* Date number */
+
+.ac-calendar .ac-day-number {
+  display: grid;
+
+  place-items: center;
+
+  width: 27px;
+  height: 27px;
+
+  flex-shrink: 0;
+
+  background: transparent;
+  color: #211044;
+
+  border-radius: 4px;
+
+  font-size: 13px;
+  font-weight: 900;
+}
+
+/* Today's date */
+
+.ac-calendar .ac-day-number.today {
+  background: #582a8c;
+  color: #fde047;
+
+  border: 2px solid #211044;
+
+  box-shadow: 2px 2px 0 #211044;
+}
+
+/* =========================================
+   EVENTS INSIDE CALENDAR CELLS
+========================================= */
+
+.ac-calendar .ac-day-events {
+  display: flex;
+  flex-direction: column;
+
+  gap: 4px;
+
+  width: 100%;
+  min-width: 0;
+}
+
+.ac-calendar .ac-day-events small {
+  display: block;
+
+  width: 100%;
+
+  padding: 3px 5px;
+
+  overflow: hidden;
+
+  border: 1px solid #211044;
+  border-radius: 3px;
+
+  box-shadow: 1px 1px 0 #211044;
+
+  font-size: 9px;
+  font-weight: 900;
+  line-height: 1.3;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  transition: transform 0.15s ease;
+}
+
+.ac-calendar .ac-day-events small:hover {
+  transform: translateY(-2px);
+}
+
+/* Event categories */
+
+.ac-calendar .ac-event-study {
+  background: #582a8c;
+  color: #fde047;
+}
+
+.ac-calendar .ac-event-exam {
+  background: #c83262;
+  color: #ffffff;
+}
+
+.ac-calendar .ac-event-deadline {
+  background: #b94a12;
+  color: #ffffff;
+}
+
+.ac-calendar .ac-event-lab {
+  background: #7137a5;
+  color: #ffffff;
+}
+
+.ac-calendar .ac-event-milestone {
+  background: #24663e;
+  color: #ffffff;
+}
+
+.ac-calendar .ac-event-personal {
+  background: #211044;
+  color: #ffffff;
+}
+
+/* Extra event count */
+
+.ac-calendar .ac-more {
+  background: transparent;
+
+  color: #211044;
+
+  border: 0 !important;
+
+  box-shadow: none !important;
+
+  font-weight: 900;
+}
+
+/* Completed events */
+
+.ac-calendar .done,
+.ac-calendar .ac-event-done {
+  opacity: 0.65;
+
+  text-decoration: line-through;
+}
+
+/* Single day view */
+
+.ac-calendar .ac-grid:has(.ac-day:only-child) .ac-day {
+  min-height: 340px;
+
+  padding: 20px;
+}
+
+.ac-calendar .ac-grid:has(.ac-day:only-child)
+.ac-day-events small {
+  padding: 10px;
+
+  font-size: 13px;
+}
+
+/* =========================================
+   RIGHT SIDEBAR — SELECTED DAY QUESTS
+========================================= */
+
+.ac-calendar .ac-side {
+  position: relative;
+
+  padding: 18px;
+
+  background: #582a8c;
+}
+
+/* Decorative sticker */
+
+.ac-calendar .ac-side::before {
+  content: "★";
+
+  position: absolute;
+
+  top: -18px;
+  right: -10px;
+
+  color: #fbbf24;
+
+  font-size: 33px;
+  font-weight: 900;
+
+  text-shadow: 2px 2px 0 #211044;
+
+  transform: rotate(12deg);
+
+  pointer-events: none;
+}
+
+/* Side header */
+
+.ac-calendar .ac-side-header {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 10px;
+
+  padding-bottom: 15px;
+
+  border-bottom: 2px dashed #fbbf24;
+}
+
+.ac-calendar .ac-side-header > div {
+  min-width: 0;
+}
+
+.ac-calendar .ac-side-header span {
+  color: #fde047;
+
+  font-size: 10px;
+  font-weight: 900;
+
+  letter-spacing: 1.5px;
+}
+
+.ac-calendar .ac-side-header h3 {
+  margin: 5px 0 0;
+
+  color: #ffffff;
+
+  font-size: 18px;
+  font-weight: 900;
+}
+
+/* Add event button */
+
+.ac-calendar .ac-side-header > button {
+  display: grid;
+
+  place-items: center;
+
+  width: 35px;
+  height: 35px;
+
+  flex-shrink: 0;
+
+  padding: 0;
+
+  background: #fbbf24;
+  color: #211044;
+
+  border: 2px solid #211044;
+  border-radius: 5px;
+
+  box-shadow: 3px 3px 0 #211044;
+
+  transition: transform 0.15s ease;
+}
+
+.ac-calendar .ac-side-header > button:hover {
+  background: #fde047;
+
+  transform: rotate(-8deg) scale(1.08);
+}
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.ac-calendar .ac-empty {
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 6px;
+
+  min-height: 145px;
+
+  color: #ffffff;
+
+  text-align: center;
+}
+
+.ac-calendar .ac-empty svg {
+  width: 38px;
+  height: 38px;
+
+  margin-bottom: 5px;
+
+  color: #fde047;
+
+  opacity: 1;
+
+  filter: drop-shadow(2px 2px 0 #211044);
+}
+
+.ac-calendar .ac-empty p {
+  margin: 0;
+
+  color: #fde047;
+
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.ac-calendar .ac-empty span {
+  color: #e2d1f1;
+
+  font-size: 11px;
+}
+
+/* =========================================
+   EVENT QUEST CARDS
+========================================= */
+
+.ac-calendar .ac-event-list {
+  display: flex;
+  flex-direction: column;
+
+  gap: 9px;
+
+  margin-top: 13px;
+}
+
+.ac-calendar .ac-event-card {
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: 9px;
+
+  padding: 10px;
+
+  background: #211044;
+
+  border: 2px solid #8b4bb2;
+  border-radius: 5px;
+
+  box-shadow: 3px 3px 0 #211044;
+
+  transition:
+    transform 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.ac-calendar .ac-event-card:hover {
+  transform: translateX(3px);
+
+  border-color: #fbbf24;
+}
+
+/* Checkbox */
+
+.ac-calendar .ac-check {
+  display: grid;
+
+  place-items: center;
+
+  width: 22px;
+  height: 22px;
+
+  flex-shrink: 0;
+
+  padding: 0;
+
+  background: transparent;
+
+  border: 2px solid #fbbf24;
+  border-radius: 3px;
+}
+
+.ac-calendar .ac-check.completed {
+  background: #fde047;
+  color: #211044;
+
+  border-color: #211044;
+
+  box-shadow: 2px 2px 0 #8b4bb2;
+}
+
+/* Event details */
+
+.ac-calendar .ac-event-info {
+  flex: 1;
+
+  min-width: 0;
+}
+
+.ac-calendar .ac-event-info > strong {
+  display: block;
+
+  color: #ffffff;
+
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1.3;
+
+  overflow-wrap: anywhere;
+}
+
+.ac-calendar .ac-event-info > span {
+  display: block;
+
+  margin-top: 4px;
+
+  color: #e2d1f1;
+
+  font-size: 11px;
+}
+
+/* Event tags */
+
+.ac-calendar .ac-event-meta {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 5px;
+
+  margin-top: 7px;
+}
+
+.ac-calendar .ac-event-meta small {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 3px;
+
+  padding: 3px 6px;
+
+  border-radius: 4px;
+
+  font-size: 9px;
+  font-weight: 800;
+}
+
+/* Edit button */
+
+.ac-calendar .ac-edit-btn {
+  flex-shrink: 0;
+
+  padding: 3px;
+
+  background: transparent;
+
+  color: #e2d1f1;
+
+  border: 0;
+}
+
+.ac-calendar .ac-edit-btn:hover {
+  color: #fbbf24;
+
+  transform: rotate(-8deg);
+}
+
+/* =========================================
+   UPCOMING BATTLES / DEADLINES
+========================================= */
+
+.ac-calendar .ac-upcoming {
+  margin-top: 20px;
+  padding-top: 16px;
+
+  border-top: 2px dashed #fbbf24;
+}
+
+.ac-calendar .ac-upcoming h3 {
+  display: inline-block;
+
+  margin: 0 0 10px;
+  padding: 6px 9px;
+
+  background: #fbbf24;
+  color: #211044;
+
+  border: 2px solid #211044;
+  border-radius: 3px;
+
+  box-shadow: 3px 3px 0 #211044;
+
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.ac-calendar .ac-upcoming > p {
+  color: #e2d1f1;
+
+  font-size: 12px;
+}
+
+.ac-calendar .ac-upcoming-item {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 8px;
+
+  width: 100%;
+
+  padding: 10px 0;
+
+  background: transparent;
+
+  border: 0;
+  border-bottom: 1px dashed rgba(253, 224, 71, 0.3);
+
+  text-align: left;
+}
+
+.ac-calendar .ac-upcoming-item > span {
+  min-width: 0;
+}
+
+.ac-calendar .ac-upcoming-item strong {
+  display: block;
+
+  color: #ffffff;
+
+  font-size: 12px;
+  font-weight: 900;
+
+  overflow-wrap: anywhere;
+}
+
+.ac-calendar .ac-upcoming-item small {
+  display: block;
+
+  margin-top: 3px;
+
+  color: #e2d1f1;
+
+  font-size: 10px;
+}
+
+.ac-calendar .ac-upcoming-item > small {
+  flex-shrink: 0;
+
+  color: #fde047;
+
+  font-weight: 900;
+}
+
+.ac-calendar .ac-upcoming-item:hover strong {
+  color: #fbbf24;
+}
+
+/* =========================================
+   RETRO MODAL — ADD / EDIT EVENT
+========================================= */
+
+.ac-overlay {
+  --ac-bg: #211044;
+  --ac-purple: #211044;
+  --ac-panel: #582a8c;
+  --ac-light-purple: #8b4bb2;
+  --ac-gold: #fbbf24;
+  --ac-honey: #fde047;
+  --ac-soft: #e2d1f1;
+
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 9999;
+
+  display: grid;
+
+  place-items: center;
+
+  padding: 20px;
+
+  overflow-y: auto;
+
+  background: rgba(12, 5, 28, 0.82);
+
+  backdrop-filter: blur(5px);
+}
+
+.ac-overlay .ac-modal {
+  width: min(100%, 520px);
+
+  max-height: calc(100vh - 40px);
+
+  padding: 24px;
+
+  overflow-y: auto;
+
+  background: #582a8c;
+  color: #ffffff;
+
+  border: 4px solid #211044;
+  outline: 2px solid #fbbf24;
+
+  border-radius: 8px;
+
+  box-shadow: 8px 8px 0 #211044;
+
+  animation: ac-modal-pop 0.25s ease;
+}
+
+@keyframes ac-modal-pop {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Modal heading */
+
+.ac-overlay .ac-modal-header {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  margin-bottom: 22px;
+}
+
+.ac-overlay .ac-modal-header h2 {
+  margin: 0;
+
+  color: #fde047;
+
+  font-size: 27px;
+  font-weight: 1000;
+
+  text-shadow: 2px 2px 0 #211044;
+}
+
+.ac-overlay .ac-modal-header p {
+  margin: 0 0 5px;
+
+  color: #ffffff;
+
+  font-size: 10px;
+  font-weight: 900;
+
+  letter-spacing: 1.5px;
+}
+
+/* Close button */
+
+.ac-overlay .ac-modal-header > button {
+  display: grid;
+
+  place-items: center;
+
+  width: 38px;
+  height: 38px;
+
+  flex-shrink: 0;
+
+  padding: 0;
+
+  background: #211044;
+  color: #ffffff;
+
+  border: 2px solid #8b4bb2;
+  border-radius: 5px;
+}
+
+.ac-overlay .ac-modal-header > button:hover {
+  background: #fbbf24;
+  color: #211044;
+}
+
+/* Form */
+
+.ac-overlay .ac-modal form {
+  display: flex;
+  flex-direction: column;
+
+  gap: 15px;
+}
+
+.ac-overlay .ac-modal label {
+  display: flex;
+  flex-direction: column;
+
+  gap: 7px;
+
+  min-width: 0;
+
+  color: #e2d1f1;
+
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.ac-overlay .ac-modal input,
+.ac-overlay .ac-modal select {
+  width: 100%;
+  min-width: 0;
+
+  padding: 11px;
+
+  background: #211044;
+  color: #ffffff;
+
+  border: 2px solid #8b4bb2;
+  border-radius: 5px;
+
+  font: inherit;
+  font-size: 13px;
+}
+
+.ac-overlay .ac-modal input::placeholder {
+  color: #c9bddb;
+}
+
+.ac-overlay .ac-modal input:focus,
+.ac-overlay .ac-modal select:focus {
+  border-color: #fbbf24;
+}
+
+.ac-overlay .ac-modal option {
+  background: #211044;
+  color: #ffffff;
+}
+
+.ac-overlay .ac-modal input[type="date"],
+.ac-overlay .ac-modal input[type="time"] {
+  color-scheme: dark;
+}
+
+/* Two-column form fields */
+
+.ac-overlay .ac-form-row {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 12px;
+}
+
+/* Modal action buttons */
+
+.ac-overlay .ac-modal-actions {
+  display: flex;
+
+  align-items: center;
+  justify-content: flex-end;
+
+  flex-wrap: wrap;
+
+  gap: 10px;
+
+  margin-top: 8px;
+}
+
+.ac-overlay .ac-modal-actions button {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 6px;
+
+  min-height: 40px;
+
+  padding: 8px 13px;
+
+  border-radius: 5px;
+
+  font-size: 13px;
+  font-weight: 900;
+}
+
+/* Save */
+
+.ac-overlay .ac-modal .ac-primary-btn {
+  background: #fbbf24;
+  color: #211044;
+
+  border: 2px solid #211044;
+  border-radius: 5px;
+
+  box-shadow: 3px 3px 0 #211044;
+}
+
+.ac-overlay .ac-modal .ac-primary-btn:hover {
+  background: #fde047;
+}
+
+/* Cancel */
+
+.ac-overlay .ac-cancel-btn {
+  background: transparent;
+  color: #ffffff;
+
+  border: 1px solid #8b4bb2;
+}
+
+.ac-overlay .ac-cancel-btn:hover {
+  background: #211044;
+}
+
+/* Delete */
+
+.ac-overlay .ac-delete-btn {
+  margin-right: auto;
+
+  background: rgba(251, 113, 133, 0.12);
+  color: #fda4af;
+
+  border: 1px solid #fb7185;
+}
+
+.ac-overlay .ac-delete-btn:hover {
+  background: #fb7185;
+  color: #211044;
+}
+
+/* =========================================
+   FUN INTERACTIONS
+========================================= */
+
+@keyframes ac-quest-bounce {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+
+  35% {
+    transform: translateY(-5px) rotate(-3deg);
+  }
+
+  65% {
+    transform: translateY(-2px) rotate(2deg);
+  }
+}
+
+.ac-calendar .ac-day-number.today:hover {
+  animation: ac-quest-bounce 0.45s ease;
+}
+
+/* =========================================
+   WIDE DESKTOP
+========================================= */
+
+@media (min-width: 901px) {
+  .ac-calendar .ac-toolbar {
+    grid-template-columns:
+      250px
+      minmax(0, 1fr)
+      130px;
+
+    gap: 18px;
+  }
+
+  .ac-calendar .ac-mission-card {
+    width: 100%;
+    max-width: none;
+
+    min-height: 125px;
+  }
+}
+
+/* =========================================
+   SMALL LAPTOP
+========================================= */
+
+@media (max-width: 1100px) {
+  .ac-calendar .ac-layout {
+    grid-template-columns:
+      minmax(0, 1fr)
+      250px;
+
+    gap: 14px;
+  }
+
+  .ac-calendar .ac-toolbar {
+    grid-template-columns:
+      220px
+      minmax(0, 1fr)
+      105px;
+
+    gap: 14px;
+  }
+
+  .ac-calendar .ac-month-hero {
+    min-height: 105px;
+  }
+
+  .ac-calendar .ac-month-title h2,
+  .ac-calendar .ac-month-name {
+    font-size: 59px;
+  }
+
+  .ac-calendar .ac-view-switch > button {
+    font-size: 12px;
+  }
+
+  .ac-calendar .ac-day {
+    min-height: 88px;
+
+    padding: 5px;
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+  .ac-calendar .ac-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .ac-calendar .ac-side {
+    width: 100%;
+  }
+
+  .ac-calendar .ac-toolbar {
+    grid-template-columns:
+      minmax(150px, 0.8fr)
+      minmax(0, 1.6fr)
+      95px;
+
+    gap: 12px;
+  }
+
+  .ac-calendar .ac-month-hero {
+    min-height: 100px;
+  }
+
+  .ac-calendar .ac-month-title h2,
+  .ac-calendar .ac-month-name {
+    font-size: 50px;
+
+    letter-spacing: -3px;
+  }
+
+  .ac-calendar .ac-mission-card {
+    padding: 10px 14px;
+  }
+
+  .ac-calendar .ac-day {
+    min-height: 95px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 650px) {
+  .ac-calendar .ac-header {
+    gap: 10px;
+
+    padding: 14px;
+
+    border-width: 3px;
+
+    box-shadow: 4px 4px 0 #211044;
+  }
+
+  .ac-calendar .ac-header::after {
+    right: 30%;
+
+    font-size: 22px;
+  }
+
+  .ac-calendar .ac-header h1 {
+    gap: 7px;
+
+    font-size: 24px;
+  }
+
+  .ac-calendar .ac-header h1 svg {
+    width: 25px;
+    height: 25px;
+  }
+
+  .ac-calendar .ac-eyebrow {
+    margin-bottom: 7px;
+
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .ac-calendar .ac-subtitle {
+    margin-top: 6px;
+
+    font-size: 10px;
+  }
+
+  .ac-calendar .ac-header .ac-primary-btn {
+    gap: 4px;
+
+    padding: 8px 10px;
+
+    border-width: 2px;
+
+    font-size: 11px;
+
+    box-shadow: 2px 2px 0 #211044;
+  }
+
+  /* Stats */
+
+  .ac-calendar .ac-stats {
+    gap: 8px;
+
+    margin-bottom: 20px;
+  }
+
+  .ac-calendar .ac-stats > div {
+    padding: 10px 6px;
+
+    border-width: 2px;
+
+    box-shadow: 2px 2px 0 #211044;
+  }
+
+  .ac-calendar .ac-stats span {
+    font-size: 8px;
+    letter-spacing: 0;
+  }
+
+  .ac-calendar .ac-stats strong {
+    font-size: 25px;
+  }
+
+  /* Toolbar */
+
+  .ac-calendar .ac-toolbar {
+    grid-template-columns:
+      minmax(0, 1fr)
+      78px;
+
+    grid-template-areas:
+      "navigation views"
+      "mission mission";
+
+    align-items: center;
+
+    gap: 16px 10px;
+
+    margin: 25px 0 22px;
+  }
+
+  /* Month left */
+
+  .ac-calendar .ac-navigation {
+    gap: 9px;
+  }
+
+  .ac-calendar .ac-month-hero,
+  .ac-calendar .ac-month-hero.ac-month-swipe {
+    width: 100%;
+    max-width: 230px;
+
+    min-height: 88px;
+
+    padding: 8px 16px;
+
+    border-width: 3px;
+
+    box-shadow:
+      3px 3px 0 #211044,
+      5px 5px 0 #fbbf24,
+      inset 0 0 0 2px #fbbf24;
+  }
+
+  .ac-calendar .ac-month-title h2,
+  .ac-calendar .ac-month-name {
+    font-size: clamp(38px, 10vw, 53px);
+
+    letter-spacing: -3px;
+  }
+
+  .ac-calendar .ac-month-year,
+  .ac-calendar .ac-month-title h2 span {
+    margin-top: 4px;
+
+    padding: 2px 6px;
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+  }
+
+  .ac-calendar .ac-month-star {
+    font-size: 16px;
+  }
+
+  .ac-calendar .ac-month-star-left {
+    top: 6px;
+    left: 7px;
+  }
+
+  .ac-calendar .ac-month-star-right {
+    right: 7px;
+    bottom: 6px;
+  }
+
+  .ac-calendar .ac-swipe-hint {
+    margin-top: 4px;
+
+    font-size: 7px;
+  }
+
+  /* Today */
+
+  .ac-calendar .ac-navigation .ac-today,
+  .ac-calendar .ac-navigation .ac-today-btn {
+    width: 78px;
+    min-width: 78px;
+
+    height: 29px;
+
+    padding: 0 6px;
+
+    font-size: 10px;
+
+    box-shadow: 2px 2px 0 #211044;
+  }
+
+  /* Three vertical tabs */
+
+  .ac-calendar .ac-view-switch {
+    grid-template-rows: repeat(3, 31px);
+
+    gap: 5px;
+  }
+
+  .ac-calendar .ac-view-switch > button {
+    height: 31px;
+
+    padding: 0 3px;
+
+    font-size: 10px;
+
+    border-width: 2px;
+
+    box-shadow: 2px 2px 0 #211044;
+  }
+
+  /* Mission card below */
+
+  .ac-calendar .ac-mission-card {
+    width: 100%;
+    max-width: none;
+
+    min-height: 115px;
+
+    padding: 12px 15px;
+
+    border-width: 3px;
+
+    box-shadow: 4px 4px 0 #211044;
+  }
+
+  .ac-calendar .ac-mission-card h3,
+  .ac-calendar .ac-mission-card h2,
+  .ac-calendar .ac-mission-title {
+    font-size: 19px;
+  }
+
+  .ac-calendar .ac-next-event {
+    font-size: 13px;
+  }
+
+  .ac-calendar .ac-mission-card::after {
+    right: -7px;
+    bottom: -30px;
+
+    font-size: 105px;
+  }
+
+  /* Filters */
+
+  .ac-calendar .ac-filters {
+    gap: 8px;
+
+    margin-bottom: 22px;
+  }
+
+  .ac-calendar .ac-filters input,
+  .ac-calendar .ac-filters select {
+    padding: 9px 8px;
+
+    font-size: 11px;
+
+    box-shadow: 2px 2px 0 #fbbf24;
+  }
+
+  .ac-calendar .ac-filters select {
+    width: 115px;
+  }
+
+  /* Calendar board */
+
+  .ac-calendar .ac-calendar-board,
+  .ac-calendar .ac-side {
+    box-shadow: 4px 4px 0 #211044;
+  }
+
+  .ac-calendar .ac-calendar-board::before {
+    top: -17px;
+
+    font-size: 16px;
+
+    letter-spacing: 2px;
+  }
+
+  .ac-calendar .ac-weekday {
+    padding: 10px 2px;
+
+    font-size: 8px;
+
+    letter-spacing: 0;
+  }
+
+  .ac-calendar .ac-day {
+    min-height: 73px;
+
+    gap: 3px;
+
+    padding: 3px;
+  }
+
+  .ac-calendar .ac-day-number {
+    width: 22px;
+    height: 22px;
+
+    font-size: 11px;
+  }
+
+  .ac-calendar .ac-day-events {
+    gap: 3px;
+  }
+
+  .ac-calendar .ac-day-events small {
+    padding: 2px;
+
+    font-size: 7px;
+  }
+
+  .ac-calendar .ac-side {
+    padding: 14px;
+  }
+
+  /* Modal */
+
+  .ac-overlay {
+    padding: 12px;
+  }
+
+  .ac-overlay .ac-modal {
+    max-height: calc(100vh - 24px);
+
+    padding: 18px;
+
+    border-width: 3px;
+
+    box-shadow: 5px 5px 0 #211044;
+  }
+
+  .ac-overlay .ac-modal-header h2 {
+    font-size: 23px;
+  }
+
+  .ac-overlay .ac-form-row {
+    gap: 8px;
+  }
+}
+
+/* =========================================
+   VERY SMALL PHONES
+========================================= */
+
+@media (max-width: 380px) {
+  .ac-calendar .ac-toolbar {
+    grid-template-columns:
+      minmax(0, 1fr)
+      70px;
+
+    gap: 14px 8px;
+  }
+
+  .ac-calendar .ac-month-title h2,
+  .ac-calendar .ac-month-name {
+    font-size: 37px;
+  }
+
+  .ac-calendar .ac-view-switch > button {
+    font-size: 9px;
+  }
+
+  .ac-calendar .ac-mission-card {
+    padding: 10px 12px;
+  }
+
+  .ac-calendar .ac-mission-card h3 {
+    font-size: 17px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .ac-calendar,
+  .ac-calendar *,
+  .ac-calendar *::before,
+  .ac-calendar *::after,
+  .ac-overlay,
+  .ac-overlay *,
+  .ac-overlay *::before,
+  .ac-overlay *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

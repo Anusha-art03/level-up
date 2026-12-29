@@ -3,13 +3,14 @@ import {
   Trophy, Flame, Target, BookOpen, Swords,
   LayoutDashboard, BarChart3, CheckCircle2,
   Plus, Trash2, Map, Star, Coins, Lock,
-  Crown, Zap, ScrollText, CalendarDays
+  Crown, Zap, ScrollText, CalendarDays,
 } from "lucide-react";
 
 import "./App.css";
 import AcademicPanel from "./AcademicPanel";
 import DailyQuests from "./DailyQuests";
 import Syllabus from "./Syllabus";
+import AcademicCalendar from "./AcademicCalendar";
 
 type Quest = {
   id: string;
@@ -192,11 +193,10 @@ function loadQuests(): Quest[] {
 function App() {
   const [quests, setQuests] =
     useState<Quest[]>(loadQuests);
-
-  const [bosses, setBosses] = useState<Boss[]>(
-    () => loadData("retro-bosses", initialBosses)
-  );
-
+    
+const [bosses] = useState<Boss[]>(
+  () => loadData("retro-bosses", initialBosses)
+);
   const [streakData, setStreakData] = useState(
     () => loadData("retro-streak", {
       count: 0,
@@ -332,25 +332,6 @@ function App() {
     );
   }
 
-  // BOSS SYSTEM
-
-  function defeatBoss(id: number) {
-    const boss = bosses.find((b) => b.id === id);
-
-    if (!boss) return;
-
-    if (!boss.defeated) {
-      updateStreak();
-    }
-
-    setBosses((old) =>
-      old.map((b) =>
-        b.id === id
-          ? { ...b, defeated: !b.defeated }
-          : b
-      )
-    );
-  }
 
   // ACHIEVEMENTS
 
@@ -421,10 +402,10 @@ function App() {
       icon: Map
     },
     {
-      id: "bosses",
-      label: "Boss Battles",
-      icon: Swords
-    },
+  id: "calendar",
+  label: "Academic Calendar",
+  icon: CalendarDays
+},
     {
       id: "subjects",
       label: "Inventory",
@@ -822,7 +803,7 @@ function App() {
                     <button
                       className="semester-card"
                       onClick={() =>
-                        navigate("bosses")
+                        navigate("calendar")
                       }
                     >
                       ⚔️ BOSS BATTLES
@@ -991,66 +972,9 @@ function App() {
 
             {/* BOSS BATTLES */}
 
-            {page === "bosses" && (
-              <section className="panel">
-                <div className="section-title">
-                  <div>
-                    <p className="eyebrow">
-                      PROVE YOUR SKILLS
-                    </p>
+            {page === "calendar" && (
+  <AcademicCalendar />
 
-                    <h2>BOSS BATTLES</h2>
-                  </div>
-
-                  <Swords />
-                </div>
-
-                <div className="boss-list">
-                  {bosses.map((boss, index) => (
-                    <div
-                      className="boss-card"
-                      key={boss.id}
-                    >
-                      <div className="boss-icon">
-                        {boss.defeated
-                          ? "🏆"
-                          : "👾"}
-                      </div>
-
-                      <div className="quest-info">
-                        <small>
-                          BOSS 0{index + 1}
-                        </small>
-
-                        <strong>
-                          {boss.title}
-                        </strong>
-
-                        <span>
-                          Reward: 100 XP
-                        </span>
-                      </div>
-
-                      <button
-                        className="primary-btn"
-                        onClick={() =>
-                          defeatBoss(boss.id)
-                        }
-                      >
-                        {boss.defeated
-                          ? "↩ UNDO"
-                          : "MARK CLEARED"}
-                      </button>
-                    </div>
-                  ))}
-                </div>
-
-                <p className="world-note">
-                  Mark a boss cleared after
-                  completing the corresponding
-                  study test.
-                </p>
-              </section>
             )}
 
             {/* TREASURES */}
